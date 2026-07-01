@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merveilles Vivantes — 20 mars 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest: #1A3D2B;
+    --forest-light: #244D38;
+    --gold: #C8962A;
+    --gold-light: #E8B84B;
+    --cream: #F7F2E8;
+    --cream-dark: #EDE6D6;
+    --coral: #C0512B;
+    --white: #FDFAF4;
+    --text-dark: #1A1A1A;
+    --text-muted: #6B6B5A;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(ellipse at 20% 50%, rgba(200,150,42,.12) 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 30%, rgba(200,150,42,.08) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .75rem; font-weight: 500;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.08; margin-bottom: .5rem;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-style: italic; color: rgba(253,250,244,.65);
+    margin-bottom: 2.5rem;
+  }
+  .hero-date {
+    display: inline-flex; align-items: center; gap: .75rem;
+    border: 1px solid rgba(200,150,42,.4);
+    border-radius: 3rem; padding: .6rem 1.5rem;
+    color: var(--gold-light); font-size: .9rem; font-weight: 500;
+    margin-bottom: 3rem;
+  }
+  .hero-date span { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+  /* countdown */
+  .countdown { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 3rem; }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; }
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+    color: var(--white); line-height: 1;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: .75rem; padding: .5rem 1rem; min-width: 80px; text-align: center;
+  }
+  .cd-label { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .5rem; }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold); color: var(--forest);
+    font-weight: 500; font-size: 1rem;
+    padding: .9rem 2.5rem; border-radius: 3rem;
+    text-decoration: none; transition: background .2s, transform .15s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* leaf deco */
+  .leaf { position: absolute; opacity: .07; pointer-events: none; }
+  .leaf-1 { top: -60px; left: -60px; width: 300px; }
+  .leaf-2 { bottom: -40px; right: -40px; width: 260px; transform: rotate(180deg); }
+
+  /* ── TROIS MOTS ── */
+  .trois { background: var(--white); padding: 5rem 1.5rem; }
+  .section-label {
+    text-align: center; font-size: .72rem; font-weight: 500;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--coral); margin-bottom: 3rem;
+  }
+  .trois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; }
+  .trois-card {
+    text-align: center; padding: 2.5rem 2rem;
+    border: 1px solid var(--cream-dark); border-radius: 1rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .trois-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .trois-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .trois-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--forest);
+    margin-bottom: .75rem;
+  }
+  .trois-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── PARCOURS ── */
+  .parcours { background: var(--cream); padding: 5rem 1.5rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700;
+    text-align: center; color: var(--forest); margin-bottom: 3.5rem;
+  }
+  .timeline { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--forest); color: var(--gold);
+    font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .tl-line { flex: 1; width: 2px; background: var(--cream-dark); margin: 4px 0; }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-content { padding-bottom: 2rem; }
+  .tl-time { font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .25rem; }
+  .tl-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--forest); margin-bottom: .4rem; }
+  .tl-desc { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── INFOS ── */
+  .infos { background: var(--forest); padding: 5rem 1.5rem; }
+  .infos .section-label { color: var(--gold); }
+  .infos .section-title { color: var(--white); }
+  .infos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 860px; margin: 0 auto; }
+  .info-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 1rem; padding: 1.75rem;
+  }
+  .info-icon { font-size: 1.5rem; margin-bottom: .75rem; }
+  .info-title { font-weight: 500; color: var(--gold-light); margin-bottom: .4rem; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+  .info-val { color: var(--white); font-size: .95rem; line-height: 1.6; }
+
+  /* ── FORMULAIRE ── */
+  .form-section { background: var(--cream); padding: 5rem 1.5rem; }
+  .form-wrap { max-width: 640px; margin: 0 auto; }
+  .form-section .section-title { text-align: center; margin-bottom: .75rem; }
+  .form-intro { text-align: center; color: var(--text-muted); font-size: .95rem; margin-bottom: 3rem; line-height: 1.6; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: .8rem; font-weight: 500; color: var(--text-dark); letter-spacing: .03em; }
+  .form-group input,
+  .form-group select {
+    padding: .75rem 1rem; border: 1.5px solid var(--cream-dark);
+    border-radius: .6rem; font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; background: var(--white); color: var(--text-dark);
+    transition: border-color .2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus { outline: none; border-color: var(--forest); }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾'; position: absolute; right: 1rem; top: 50%;
+    transform: translateY(-50%); pointer-events: none;
+    color: var(--text-muted); font-size: .8rem;
+  }
+  .form-divider {
+    grid-column: 1 / -1; margin: .5rem 0;
+    font-size: .75rem; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--coral); padding-top: .5rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .form-note { grid-column: 1 / -1; font-size: .8rem; color: var(--text-muted); line-height: 1.5; }
+  .btn-submit {
+    grid-column: 1 / -1; margin-top: .5rem;
+    background: var(--forest); color: var(--white);
+    border: none; border-radius: 3rem; padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .btn-submit:hover { background: var(--forest-light); transform: translateY(-2px); }
+
+  /* Confirmation */
+  .confirmation {
+    display: none; text-align: center; padding: 3rem 2rem;
+    background: var(--white); border-radius: 1rem;
+    border: 1px solid var(--cream-dark);
+  }
+  .confirmation.show { display: block; }
+  .conf-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .conf-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--forest); margin-bottom: .75rem; }
+  .conf-text { color: var(--text-muted); font-size: .95rem; line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest); color: rgba(253,250,244,.5);
+    text-align: center; padding: 2rem 1rem; font-size: .82rem;
+  }
+  footer strong { color: var(--gold); }
+
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .form-divider, .form-note, .btn-submit { grid-column: 1; }
+    .countdown { gap: .75rem; }
+    .cd-num { min-width: 60px; font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="leaf leaf-1" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 190 Q60 10 190 10 Q150 100 10 190Z" fill="#C8962A"/>
+    <path d="M10 190 Q110 90 190 10" stroke="#C8962A" stroke-width="2"/>
+  </svg>
+  <svg class="leaf leaf-2" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 190 Q60 10 190 10 Q150 100 10 190Z" fill="#C8962A"/>
+  </svg>
+
+  <p class="hero-eyebrow">Les Merveilles du Monde présentent</p>
+  <h1 class="hero-title">Merveilles<br><em>Vivantes</em></h1>
+  <p class="hero-sub">L'Aventure au Jardin des Plantes</p>
+  <div class="hero-date">
+    <span></span> Samedi 20 mars 2027 &nbsp;·&nbsp; Paris <span></span>
+  </div>
+
+  <div class="countdown" id="countdown">
+    <div class="cd-unit"><div class="cd-num" id="cd-j">—</div><div class="cd-label">Jours</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-h">—</div><div class="cd-label">Heures</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-m">—</div><div class="cd-label">Minutes</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-s">—</div><div class="cd-label">Secondes</div></div>
+  </div>
+
+  <a href="#inscription" class="hero-cta">Je m'inscris</a>
+</section>
+
+<!-- TROIS MOTS -->
+<section class="trois">
+  <p class="section-label">Le concept</p>
+  <div class="trois-grid">
+    <div class="trois-card">
+      <div class="trois-icon">🧭</div>
+      <div class="trois-word">Explore</div>
+      <div class="trois-desc">Partez en aventure dans les allées du Jardin des Plantes, résolvez des énigmes et découvrez la biodiversité.</div>
+    </div>
+    <div class="trois-card">
+      <div class="trois-icon">🃏</div>
+      <div class="trois-word">Collectionne</div>
+      <div class="trois-desc">Récoltez des cartes collector tout au long du parcours pour compléter votre collection unique édition événement.</div>
+    </div>
+    <div class="trois-card">
+      <div class="trois-icon">🌿</div>
+      <div class="trois-word">Protège</div>
+      <div class="trois-desc">Participez à la plantation d'arbres et découvrez l'engagement de la marque pour la protection de la biodiversité.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section class="parcours">
+  <p class="section-label">Programme de la journée</p>
+  <h2 class="section-title">Une journée d'aventure en famille</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">1</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">10h00 — Accueil</div>
+        <div class="tl-name">L'Arche des Explorateurs</div>
+        <div class="tl-desc">Passez sous l'arche rouge et or surmontée d'un lion et récupérez votre Kit Explorateur : carte collector, plan illustré, badge et ticket de passage horodaté.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">2</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">10h30 — Parcours libre</div>
+        <div class="tl-name">Les Jardins de la Découverte</div>
+        <div class="tl-desc">Énigmes ludiques sur la biodiversité, stations décorées d'animaux en relief, collection de cartes au fil des allées centenaires.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">3</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Selon créneau</div>
+        <div class="tl-name">La Grande Serre Tropicale</div>
+        <div class="tl-desc">Atelier sensoriel autour des plantes exotiques et de l'origine du cacao, dans une atmosphère chaude et luxuriante. Accès par créneau horodaté.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">4</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Selon créneau</div>
+        <div class="tl-name">La Ménagerie</div>
+        <div class="tl-desc">Chasse au trésor parmi les animaux du zoo historique. Carte en main, relevez les défis et observez singes, reptiles et oiseaux exotiques. Accès par créneau horodaté.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">5</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">12h00 — 15h00</div>
+        <div class="tl-name">Village Gourmand</div>
+        <div class="tl-desc">Dégustations de tablettes Merveilles du Monde, food trucks responsables et boissons fraîches sur la grande pelouse ensoleillée.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot">6</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">16h30 — Clôture</div>
+        <div class="tl-name">Le Grand Rassemblement</div>
+        <div class="tl-desc">Plantation symbolique d'arbres, tombola avec de beaux lots Merveilles du Monde et grande photo collective sous le soleil de mars.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS PRATIQUES -->
+<section class="infos">
+  <p class="section-label">Infos pratiques</p>
+  <h2 class="section-title" style="color:var(--white);margin-bottom:2.5rem">Tout ce qu'il faut savoir</h2>
+  <div class="infos-grid">
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div class="info-title">Lieu</div>
+      <div class="info-val">Jardin des Plantes<br>57 rue Cuvier, 75005 Paris</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🕙</div>
+      <div class="info-title">Horaires</div>
+      <div class="info-val">10h00 – 17h00<br>Samedi 20 mars 2027</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🚇</div>
+      <div class="info-title">Accès</div>
+      <div class="info-val">Métro lignes 5 & 10<br>Gare d'Austerlitz · RER C</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🎟️</div>
+      <div class="info-title">Entrée</div>
+      <div class="info-val">Événement sur invitation<br>Inscription gratuite ci-dessous</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE -->
+<section class="form-section" id="inscription">
+  <div class="form-wrap">
+    <p class="section-label">Inscription</p>
+    <h2 class="section-title">Réserver ma place</h2>
+    <p class="form-intro">Places limitées à 3 000 familles. L'inscription est gratuite et confirmée par e-mail. Choisissez vos créneaux pour la Serre et la Ménagerie dès maintenant.</p>
+
+    <div id="form-container">
+      <form id="reg-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" placeholder="Sophie" required>
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" placeholder="Dupont" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse e-mail *</label>
+            <input type="email" id="email" placeholder="sophie@exemple.fr" required>
+          </div>
+          <div class="form-group">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" placeholder="06 12 34 56 78">
+          </div>
+          <div class="form-group">
+            <label for="adultes">Nombre d'adultes *</label>
+            <div class="select-wrap">
+              <select id="adultes" required>
+                <option value="">Sélectionner</option>
+                <option value="1">1 adulte</option>
+                <option value="2">2 adultes</option>
+                <option value="3">3 adultes</option>
+                <option value="4">4 adultes</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="enfants">Nombre d'enfants *</label>
+            <div class="select-wrap">
+              <select id="enfants" required>
+                <option value="">Sélectionner</option>
+                <option value="0">Sans enfant</option>
+                <option value="1">1 enfant</option>
+                <option value="2">2 enfants</option>
+                <option value="3">3 enfants</option>
+                <option value="4">4 enfants</option>
+                <option value="5">5 enfants ou plus</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-divider">Créneaux de visite guidée</div>
+          <p class="form-note">Choisissez votre heure de passage pour la Serre tropicale et la Ménagerie. Les groupes sont limités pour garantir la meilleure expérience.</p>
+
+          <div class="form-group">
+            <label for="créneau-serre">🌿 Serre tropicale *</label>
+            <div class="select-wrap">
+              <select id="créneau-serre" required>
+                <option value="">Choisir un créneau</option>
+                <option value="serre-10">10h00 – 11h00</option>
+                <option value="serre-11">11h00 – 12h00</option>
+                <option value="serre-14">14h00 – 15h00</option>
+                <option value="serre-15">15h00 – 16h00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="créneau-zoo">🦁 Ménagerie *</label>
+            <div class="select-wrap">
+              <select id="créneau-zoo" required>
+                <option value="">Choisir un créneau</option>
+                <option value="zoo-10">10h00 – 11h00</option>
+                <option value="zoo-11">11h00 – 12h00</option>
+                <option value="zoo-14">14h00 – 15h00</option>
+                <option value="zoo-15">15h00 – 16h00</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Confirmer mon inscription →</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="confirmation" id="confirmation">
+      <div class="conf-icon">🎉</div>
+      <div class="conf-title">Inscription confirmée !</div>
+      <div class="conf-text" id="conf-text">Un e-mail de confirmation avec vos tickets de passage vous sera envoyé dans les prochaines minutes. À très bientôt au Jardin des Plantes !</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2027 <strong>Les Merveilles du Monde</strong> · Événement privé sur invitation · Jardin des Plantes, Paris</p>
+</footer>
+
+<script>
+// Countdown
+function updateCountdown() {
+  const event = new Date('2027-03-20T10:00:00');
+  const now = new Date();
+  const diff = event - now;
+  if (diff <= 0) { document.getElementById('countdown').style.display = 'none'; return; }
+  const j = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-j').textContent = String(j).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Form
+document.getElementById('reg-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const prenom = document.getElementById('prenom').value;
+  const crSerre = document.getElementById('créneau-serre').options[document.getElementById('créneau-serre').selectedIndex].text;
+  const crZoo = document.getElementById('créneau-zoo').options[document.getElementById('créneau-zoo').selectedIndex].text;
+  document.getElementById('conf-text').innerHTML =
+    `Bonjour <strong>${prenom}</strong>, votre inscription est bien enregistrée 🎉<br><br>
+    🌿 Serre tropicale : <strong>${crSerre}</strong><br>
+    🦁 Ménagerie : <strong>${crZoo}</strong><br><br>
+    Un e-mail de confirmation avec vos tickets de passage vous sera envoyé très prochainement. À bientôt au Jardin des Plantes !`;
+  document.getElementById('form-container').style.display = 'none';
+  document.getElementById('confirmation').classList.add('show');
+  document.getElementById('confirmation').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
